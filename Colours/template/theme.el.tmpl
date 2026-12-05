@@ -11,7 +11,9 @@
       (accent2d "#$ACCENT2_DARK")
       (c0  "#$COLOR0")  (c1  "#$COLOR1")  (c2  "#$COLOR2")  (c3  "#$COLOR3")
       (c4  "#$COLOR4")  (c5  "#$COLOR5")  (c6  "#$COLOR6")  (c7  "#$COLOR7")
-      (c8  "#$COLOR8"))
+      (c8  "#$COLOR8")
+      (c9 "#$COLOR9") (c10 "#$COLOR10") (c11 "#$COLOR11") (c12 "#$COLOR13") (c13 "#$COLOR13")
+      (c14 "#$COLOR14") (c15 "#$COLOR15"))
   (custom-theme-set-faces
    'system-col
    ;; basics
@@ -33,11 +35,12 @@
    `(font-lock-function-name-face  ((t (:foreground ,c4))))
    `(font-lock-variable-name-face  ((t (:foreground ,accent2))))
    `(font-lock-string-face         ((t (:foreground ,c2))))
-   `(font-lock-comment-face        ((t (:foreground ,c8 :slant italic))))
+   `(font-lock-comment-face        ((t (:foreground ,c1 :slant italic))))
    `(font-lock-type-face           ((t (:foreground ,c3))))
    `(font-lock-constant-face       ((t (:foreground ,c6))))
    `(font-lock-builtin-face        ((t (:foreground ,c6))))
    `(font-lock-warning-face        ((t (:foreground ,c1 :weight bold))))
+   `(whitespace-space              ((t (:foreground ,c8))))
    ;; search, parens, ido
    `(isearch             ((t (:background ,accent :foreground ,bg))))
    `(lazy-highlight      ((t (:background ,c8 :foreground ,fg))))
@@ -46,8 +49,11 @@
    `(ido-only-match      ((t (:foreground ,c2))))
    `(ido-subdir          ((t (:foreground ,c4))))
    ;; status
-   `(error               ((t (:foreground ,c1 :weight bold))))
+   `(error               ((t (:foreground ,c4 :weight bold))))
    `(warning             ((t (:foreground ,c3 :weight bold))))
-   `(success             ((t (:foreground ,c2 :weight bold))))))
+   `(success             ((t (:foreground ,c2 :weight bold))))
+   `(compilation-mode-line-fail ((t (:foreground ,c9))))
+   `(compilation-mode-line-exit ((t (:foreground ,c10))))
+   `(minibuffer-nonselected ((t (:background ,c4 :foreground ,bg))))))
 
 (provide-theme 'system-col)
