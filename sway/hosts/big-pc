@@ -1,0 +1,18 @@
+# Main monitor
+output HDMI-A-1 mode 1920x1080@60Hz
+output HDMI-A-1 scale 1
+output HDMI-A-1 position 0,0
+
+# Drawing tablet
+output HDMI-A-2 mode 1920x1080@60Hz
+output HDMI-A-2 scale 1
+output HDMI-A-2 position 0,1080
+output HDMI-A-2 transform 180
+
+input type:keyboard {
+    xkb_layout "gb"
+    xkb_options ctrl:nocaps
+}
+
+bindsym --locked F1 exec light -U 5
+bindsym --locked F2 exec light -A 5

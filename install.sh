@@ -30,11 +30,6 @@ fi
 
 echo "Installing"
 
-echo "Installing vim"
-ln -sfn ${DIR}/vim ${HOME}/.vim
-ln -sfn ${DIR}/vim/vimrc ${HOME}/.vimrc
-cd ${DIR}
-
 echo "Installing emacs"
 ln -sfn ${DIR}/emacs ${HOME}/.emacs.d
 
@@ -48,6 +43,13 @@ ln -sfn ${DIR}/sway/hosts/${HOST_NAME} ${DIR}/sway/host
 
 echo "Installing i3status"
 ln -sfn ${DIR}/i3status ${HOME}/.config/i3status
+
+if [ -f ${DIR}/i3status/${HOST_NAME} ]; then
+    ln -sfn ${DIR}/i3status/${HOST_NAME} ${HOME}/.config/i3status/config
+else
+    echo "No i3status config for ${HOST_NAME}, using default"
+    ln -sfn ${DIR}/i3status/hosts/default ${HOME}/.config/i3status/config
+fi
 
 echo "Installing foot"
 ln -sfn ${DIR}/foot ${HOME}/.config/foot
@@ -73,7 +75,7 @@ cd ${DIR}
 
 echo "Setting GTK icon theme"
 gsettings set org.gnome.desktop.interface icon-theme 'CynthPixelIcons'
-gsettings set org.gnome.desktop.interface theme 'Adwaita'
+gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
 
 echo "Applying colour scheme: ${THEME_NAME}"
 ./apply-colour.sh "${THEME_NAME}"

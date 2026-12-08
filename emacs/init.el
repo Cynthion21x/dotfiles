@@ -97,6 +97,14 @@
         (org-babel-eval (format "sbcl --script %s" file) "")
       (delete-file file))))
 
+(defun tramp-revert-buffer-with-doas ()
+  (interactive)
+  (let ((file (buffer-file-name)))
+    (if (and file (file-exists-p file))
+        (let ((doas-file (concat "/doas::" file)))
+          (find-alternate-file doas-file))
+      (user-error "Current buffer is not visiting a file"))))
+
 ;; Config
 (org-babel-do-load-languages
  'org-babel-load-languages
